@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameCat — Independent Game Developer</title>
+  <meta name="description" content="FrameCat is a solo indie studio making bright, physics-driven games with Unity. Currently building Shift Code, a pastel arcade runner.">
+  <meta name="author" content="FrameCat">
+  <meta name="theme-color" content="#080A10">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FrameCat">
+  <meta property="og:title" content="FrameCat — Independent Game Developer">
+  <meta property="og:description" content="Bright, physics-driven games made by one developer. Currently building Shift Code, a pastel arcade runner.">
+  <meta property="og:image" content="https://framecat.github.io/Shift-Code/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://framecat.github.io/Shift-Code/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FrameCat — Independent Game Developer">
+  <meta name="twitter:description" content="Bright, physics-driven games made by one developer. Currently building Shift Code.">
+  <meta name="twitter:image" content="https://framecat.github.io/Shift-Code/assets/og.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "FrameCat Games",
+    "alternateName": "FrameCat",
+    "url": "https://framecat.github.io/Shift-Code/",
+    "logo": "https://framecat.github.io/Shift-Code/assets/brand/framecat-mark-256.png",
+    "description": "Independent game developer building bright, physics-driven games with Unity.",
+    "sameAs": [
+      "https://www.youtube.com/@FrameCat_Games",
+      "https://www.tiktok.com/@framecat_games",
+      "https://www.instagram.com/framecat_games/",
+      "https://x.com/FrameCatGames",
+      "https://github.com/FrameCat"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- Icon sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></symbol>
+  <symbol id="i-steer" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 4l-3 16"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2.2-1 2.2-2.2 0-1.4-1.3-1.8-1.3-3.1 0-1.1.9-1.9 2-1.9H17a4 4 0 0 0 4-4c0-3.9-4-6.8-9-6.8Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="15.5" cy="8" r="1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0 1.68c-3.14 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17-.06 1.24-.07 1.6-.07 4.74s.01 3.5.07 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.6.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.6.07-4.74s-.01-3.5-.07-4.74c-.05-1.14-.24-1.76-.4-2.17a3.6 3.6 0 0 0-.88-1.35 3.6 3.6 0 0 0-1.35-.88c-.41-.16-1.03-.35-2.17-.4-1.24-.06-1.6-.07-4.74-.07Zm0 2.86a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6Zm0 1.68a3.62 3.62 0 1 0 0 7.24 3.62 3.62 0 0 0 0-7.24Zm5.48-2.06a1.24 1.24 0 1 1 0 2.48 1.24 1.24 0 0 1 0-2.48Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.9 2h3.7l-8.1 9.3L24 22h-7.4l-5.8-7.6L4.2 22H.5l8.6-9.9L0 2h7.6l5.2 6.9L18.9 2Zm-1.3 18.1h2L6.5 3.8H4.4l13.2 16.3Z"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.25a18.3 18.3 0 0 0-5.49 0c-.16-.4-.4-.88-.61-1.25a.07.07 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.88-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12c.12-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.23 2a.08.08 0 0 0 .08.02 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.98 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 7.3 5.2a2 2 0 0 0 2.4 0L20.5 7"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.85 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="FrameCat Games — back to top">
+      <img class="brand-logo" src="assets/brand/framecat-logo.png" alt="FrameCat Games" width="618" height="149">
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="mailto:framecatgames@gmail.com">
+        Say hi
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow-line"></span>
+          Solo indie studio · Unity developer
+        </p>
+
+        <h1 data-reveal data-delay="60">
+          Small games.<br>
+          <span class="grad-text">Big momentum.</span>
+        </h1>
+
+        <p class="hero-lead" data-reveal data-delay="140">
+          I'm FrameCat — a solo developer making bright, physics-driven games.
+          My first project, <strong>Shift Code</strong>, is an arcade runner where
+          the ball never stops moving.
+        </p>
+
+        <div class="hero-actions" data-reveal data-delay="220">
+          <a class="btn btn-primary btn-lg" href="#work">
+            Explore Shift Code
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://www.youtube.com/@FrameCat_Games" target="_blank" rel="noopener">
+            Follow the build
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+
+        <p class="hero-status" data-reveal data-delay="300">
+          <span class="pulse" aria-hidden="true"></span>
+          Currently building <strong>Shift Code</strong>
+          <span class="status-sep" aria-hidden="true">/</span>
+          First release in development
+        </p>
+      </div>
+
+      <div class="hero-art" id="heroArt" data-reveal data-delay="200" aria-label="Shift Code gameplay">
+        <span class="art-blob blob-yellow" aria-hidden="true"></span>
+        <span class="art-blob blob-pink" aria-hidden="true"></span>
+        <span class="art-blob blob-lilac" aria-hidden="true"></span>
+
+        <figure class="shot shot-back">
+          <img
+            src="assets/screenshots/shift-code-bonus-2.webp"
+            alt="Shift Code bonus room filled with orange and white spheres"
+            width="1920" height="1080" loading="eager" decoding="async"
+            style="background-image:url('data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASocABAAPt1gqU2opaQiMAgBEBuJagC7H8AJEbHD3rClogWPOrkAAP6p7SfB89POzgV8CJTGIBN0eslncM1Cx9U7bv9XfGwV/bXweW+eUNy7BN031UqMnL5I7+xMJ/cs8v5XzD36/iGTkcesvfBQ5RAA')">
+          <figcaption>Bonus 02</figcaption>
+        </figure>
+
+        <figure class="shot shot-front">
+          <img
+            src="assets/screenshots/shift-code-bonus-3.webp"
+            alt="The pink ball approaching a large white and slate gate"
+            width="1920" height="1080" loading="lazy" decoding="async"
+            style="background-image:url('data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASocABAAPt1apkyopSOiMAgBEBuJbACsLwABYzB8QNT9PnRY3DwAAP4+2aTEhkc8lpxeNqQeVaflu/ixncPZg2LEIIrM71u6E0U9drOwy2OgI66LrzjMuRoCyGWW3KkrM/uY8/C9vZhZNggnEzCvh0F7Hh7W7jgNmp9YzN3NRTOEBpAA')">
+          <figcaption>Bonus 03</figcaption>
+        </figure>
+
+        <figure class="shot shot-main">
+          <img
+            src="assets/screenshots/shift-code-bonus-1.webp"
+            alt="The pink ball rolling across a green course between yellow and white blocks"
+            width="1920" height="1080" loading="eager" decoding="async"
+            style="background-image:url('data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASocABAALqVut1ujKKioiICkS2AE6AG7H3PaIFUTG/YJqr3cAAD+0MS1V5W5uIP80hYc7R1ht3QF/61WvX8DGfb77U/LamgHv5LVL+Tf+LQ/pCYhHhM6k0KPm/XJYKKFdxB/szOet79KfotKyHbk6lvEH4yuLg4aCgAAAA==')">
+          <figcaption><span class="dot"></span> Shift Code — Bonus 01</figcaption>
+        </figure>
+
+        <div class="art-chips" aria-hidden="true">
+          <span class="float-chip">Unity 6</span>
+          <span class="float-chip">WebGL + Mobile</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-hint" href="#work" aria-label="Scroll to selected work">
+      <span aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ══════════════ MARQUEE ══════════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Physics</span><span class="sep">✦</span>
+        <span>Low-poly</span><span class="sep">✦</span>
+        <span>Arcade</span><span class="sep">✦</span>
+        <span>Touch-first</span><span class="sep">✦</span>
+        <span>Color</span><span class="sep">✦</span>
+        <span>Momentum</span><span class="sep">✦</span>
+      </div>
+      <div class="marquee-group">
+        <span>Physics</span><span class="sep">✦</span>
+        <span>Low-poly</span><span class="sep">✦</span>
+        <span>Arcade</span><span class="sep">✦</span>
+        <span>Touch-first</span><span class="sep">✦</span>
+        <span>Color</span><span class="sep">✦</span>
+        <span>Momentum</span><span class="sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ WORK ══════════════ -->
+  <section class="section" id="work">
+    <div class="wrap">
+
+      <div class="section-head">
+        <p class="eyebrow" data-reveal><span class="eyebrow-num">01</span> Selected work</p>
+        <h2 data-reveal data-delay="80">One game. Every color.</h2>
+        <p class="lead" data-reveal data-delay="140">
+          Shift Code is my first full project — a small arcade game built around
+          momentum, clean levels, and a palette that changes with every course.
+        </p>
+      </div>
+
+      <article class="project" data-reveal>
+
+        <!-- Gallery -->
+        <div class="project-gallery" data-gallery>
+          <figure class="gallery-main">
+            <button class="gallery-open" type="button" data-open-lightbox aria-label="Open screenshot: Bonus room, the color course">
+              <img
+                id="galleryImage"
+                src="assets/screenshots/shift-code-bonus-1.webp"
+                alt="The pink ball rolling across a green course between yellow and white blocks"
+                width="1920" height="1080" loading="lazy" decoding="async"
+                style="background-image:url('data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASocABAALqVut1ujKKioiICkS2AE6AG7H3PaIFUTG/YJqr3cAAD+0MS1V5W5uIP80hYc7R1ht3QF/61WvX8DGfb77U/LamgHv5LVL+Tf+LQ/pCYhHhM6k0KPm/XJYKKFdxB/szOet79KfotKyHbk6lvEH4yuLg4aCgAAAA==')">
+              <span class="gallery-expand" aria-hidden="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <span class="dot" aria-hidden="true"></span>
+              <span id="galleryCaption">Bonus room — the color course</span>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-thumbs" role="group" aria-label="Shift Code screenshots">
+            <button class="thumb is-active" type="button" data-thumb
+              data-full="assets/screenshots/shift-code-bonus-1.webp"
+              data-caption="Bonus room — the color course"
+              data-alt="The pink ball rolling across a green course between yellow and white blocks"
+              aria-label="Show Bonus 01: the color course" aria-pressed="true">
+              <img src="assets/screenshots/shift-code-bonus-1-thumb.webp" alt="" width="720" height="405" loading="lazy" decoding="async">
+            </button>
+            <button class="thumb" type="button" data-thumb
+              data-full="assets/screenshots/shift-code-bonus-2.webp"
+              data-caption="Bonus room — the sphere field"
+              data-alt="Shift Code bonus room filled with orange and white spheres"
+              aria-label="Show Bonus 02: the sphere field" aria-pressed="false">
+              <img src="assets/screenshots/shift-code-bonus-2-thumb.webp" alt="" width="720" height="405" loading="lazy" decoding="async">
+            </button>
+            <button class="thumb" type="button" data-thumb
+              data-full="assets/screenshots/shift-code-bonus-3.webp"
+              data-caption="Bonus room — the gate"
+              data-alt="The pink ball approaching a large white and slate gate"
+              aria-label="Show Bonus 03: the gate" aria-pressed="false">
+              <img src="assets/screenshots/shift-code-bonus-3-thumb.webp" alt="" width="720" height="405" loading="lazy" decoding="async">
+            </button>
+            <button class="thumb" type="button" data-thumb
+              data-full="assets/screenshots/shift-code-menu.webp"
+              data-caption="Early build — the first course"
+              data-alt="An orange ball on a cream track facing red obstacle walls"
+              aria-label="Show early build screenshot" aria-pressed="false">
+              <img src="assets/screenshots/shift-code-menu.webp" alt="" width="1052" height="576" loading="lazy" decoding="async">
+            </button>
+          </div>
+
+          <div class="roadmap">
+            <div class="roadmap-head">
+              <p class="roadmap-title">Road to release</p>
+              <span class="roadmap-status"><span class="dot" aria-hidden="true"></span> In development</span>
+            </div>
+            <ol class="roadmap-list">
+              <li class="is-done">
+                <span class="roadmap-step">01</span>
+                <span class="roadmap-name">Core movement &amp; controls</span>
+                <span class="roadmap-tag">Done</span>
+              </li>
+              <li class="is-current">
+                <span class="roadmap-step">02</span>
+                <span class="roadmap-name">Levels &amp; polish</span>
+                <span class="roadmap-tag">In progress</span>
+              </li>
+              <li>
+                <span class="roadmap-step">03</span>
+                <span class="roadmap-name">Public build</span>
+                <span class="roadmap-tag">Next</span>
+              </li>
+            </ol>
+            <p class="roadmap-note">Progress is shared on YouTube as it happens.</p>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="badge badge-live"><span class="dot" aria-hidden="true"></span> In development</span>
+            <span class="badge">First release</span>
+          </div>
+
+          <h3>Shift Code</h3>
+          <p class="project-tagline">Roll. Dodge. Repeat.</p>
+
+          <p class="project-desc">
+            Shift Code is a fast, physics-driven arcade runner built around one idea:
+            keep moving. The ball accelerates on its own, so all you control is the
+            line you take — thread the gaps, dodge walls and spheres, and reach the
+            finish gate before the course wins.
+          </p>
+          <p class="project-desc">
+            Five handcrafted courses, each with its own palette, from sky blue and
+            yellow to lilac, mint, and slate. A live progress bar keeps the finish
+            line honest.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-steer"/></svg></span>
+              <div>
+                <h4>Momentum first</h4>
+                <p>No throttle. Steer with A/D, arrow keys, or a thumb — the ball handles the speed.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+              <div>
+                <h4>Five courses</h4>
+                <p>Two main levels and three bonus rooms, each with a distinct color world.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-retry"/></svg></span>
+              <div>
+                <h4>Instant retry</h4>
+                <p>One hit resets the level. The finish gate sends you straight to the next one.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <div>
+                <h4>Built for touch</h4>
+                <p>Landscape lock, 60 fps target, and tap-zone or drag steering on mobile.</p>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="tag-list" aria-label="Technologies used">
+            <li>Unity 6</li>
+            <li>C#</li>
+            <li>URP</li>
+            <li>Input System</li>
+            <li>WebGL</li>
+            <li>Android</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://www.youtube.com/@FrameCat_Games" target="_blank" rel="noopener">
+              Follow the devlog
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <a class="btn btn-outline" href="https://github.com/FrameCat/Shift-Code" target="_blank" rel="noopener">
+              <svg class="icon icon-solid" aria-hidden="true"><use href="#i-github"/></svg>
+              View source
+            </a>
+          </div>
+
+          <dl class="project-meta">
+            <div><dt>Role</dt><dd>Solo developer</dd></div>
+            <div><dt>Engine</dt><dd>Unity 6 · URP</dd></div>
+            <div><dt>Platforms</dt><dd>WebGL · Android</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════ ABOUT ══════════════ -->
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+
+      <aside class="profile-card" data-reveal>
+        <div class="profile-glow" aria-hidden="true"></div>
+        <div class="profile-top">
+          <span class="profile-label">FrameCat Games</span>
+          <span class="profile-dot" aria-hidden="true"></span>
+        </div>
+        <div class="profile-avatar">
+          <img src="assets/brand/framecat-avatar.webp" alt="FrameCat logo: a black cat peeking through a film frame" width="480" height="480" loading="lazy" decoding="async">
+        </div>
+        <p class="profile-name">FrameCat</p>
+        <p class="profile-role">Independent game developer</p>
+        <p class="profile-note">Design, code, art direction, level building — one cat, every hat.</p>
+        <div class="profile-links">
+          <a href="https://www.youtube.com/@FrameCat_Games" target="_blank" rel="noopener">
+            <svg class="icon icon-solid" aria-hidden="true"><use href="#i-youtube"/></svg>
+            YouTube
+            <svg class="icon profile-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a href="https://github.com/FrameCat" target="_blank" rel="noopener">
+            <svg class="icon icon-solid" aria-hidden="true"><use href="#i-github"/></svg>
+            GitHub
+            <svg class="icon profile-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a href="mailto:framecatgames@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            Email
+            <svg class="icon profile-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+      </aside>
+
+      <div class="about-copy">
+        <p class="eyebrow" data-reveal><span class="eyebrow-num">02</span> About</p>
+        <h2 data-reveal data-delay="60">Hello, I'm FrameCat.</h2>
+
+        <p class="lead" data-reveal data-delay="120">
+          I make small games with a strong sense of movement — the kind you can
+          pick up in seconds and keep replaying to shave off a fraction of a second.
+        </p>
+
+        <p class="muted-p" data-reveal data-delay="160">
+          FrameCat is a one-person studio. I design the levels, write the C#, build
+          the worlds, and share the process online. Right now I'm focused on
+          <strong>Shift Code</strong>, my first full release, and on getting the feel
+          of the ball exactly right.
+        </p>
+
+        <div class="do-grid" data-reveal data-delay="200">
+          <div class="do-item">
+            <span aria-hidden="true">01</span>
+            <h3>Game feel</h3>
+            <p>Acceleration, friction, camera, and the tiny reactions that make controls click.</p>
+          </div>
+          <div class="do-item">
+            <span aria-hidden="true">02</span>
+            <h3>Gameplay code</h3>
+            <p>Clean C# systems in Unity: movement, level flow, UI, and mobile input.</p>
+          </div>
+          <div class="do-item">
+            <span aria-hidden="true">03</span>
+            <h3>Level design</h3>
+            <p>Readable obstacle layouts built to be replayed, not memorized.</p>
+          </div>
+          <div class="do-item">
+            <span aria-hidden="true">04</span>
+            <h3>Art direction</h3>
+            <p>Flat-shaded low-poly worlds where color does the storytelling.</p>
+          </div>
+        </div>
+
+        <div class="toolbox" data-reveal data-delay="240">
+          <h4 class="toolbox-title">Toolbox</h4>
+          <ul class="chip-list">
+            <li class="chip">Unity 6</li>
+            <li class="chip">C#</li>
+            <li class="chip">URP</li>
+            <li class="chip">Input System</li>
+            <li class="chip">TextMesh Pro</li>
+            <li class="chip">WebGL</li>
+            <li class="chip">Android</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CONTACT ══════════════ -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="contact-panel" data-reveal>
+        <span class="contact-ring ring-a" aria-hidden="true"></span>
+        <span class="contact-ring ring-b" aria-hidden="true"></span>
+
+        <p class="eyebrow"><span class="eyebrow-num">03</span> Contact</p>
+        <h2>Let's make something<br><span class="grad-text">that moves.</span></h2>
+        <p class="contact-lead">
+          Playtest feedback, collaboration ideas, or just want to say hi?
+          My inbox is always open.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary btn-lg" href="mailto:framecatgames@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            framecatgames@gmail.com
+          </a>
+          <button class="btn btn-outline btn-lg" type="button" data-copy="framecatgames@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            Copy email
+          </button>
+        </div>
+
+        <ul class="social-grid">
+          <li>
+            <a class="social-card" href="https://www.youtube.com/@FrameCat_Games" target="_blank" rel="noopener" style="--accent:#ff5d5d">
+              <span class="social-icon"><svg class="icon icon-solid" aria-hidden="true"><use href="#i-youtube"/></svg></span>
+              <span class="social-text"><strong>YouTube</strong><span>@FrameCat_Games</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-card" href="https://www.tiktok.com/@framecat_games" target="_blank" rel="noopener" style="--accent:#4fe3e3">
+              <span class="social-icon"><svg class="icon icon-solid" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
+              <span class="social-text"><strong>TikTok</strong><span>@framecat_games</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-card" href="https://www.instagram.com/framecat_games/" target="_blank" rel="noopener" style="--accent:#f08fa4">
+              <span class="social-icon"><svg class="icon icon-solid" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+              <span class="social-text"><strong>Instagram</strong><span>@framecat_games</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-card" href="https://x.com/FrameCatGames" target="_blank" rel="noopener" style="--accent:#ffffff">
+              <span class="social-icon"><svg class="icon icon-solid" aria-hidden="true"><use href="#i-x"/></svg></span>
+              <span class="social-text"><strong>X</strong><span>@FrameCatGames</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-card" href="https://discord.gg/55WfTFaDh" target="_blank" rel="noopener" style="--accent:#8b95ff">
+              <span class="social-icon"><svg class="icon icon-solid" aria-hidden="true"><use href="#i-discord"/></svg></span>
+              <span class="social-text"><strong>Discord</strong><span>Join the server</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-card" href="mailto:framecatgames@gmail.com" style="--accent:#ffd23f">
+              <span class="social-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span class="social-text"><strong>Email</strong><span>framecatgames@gmail.com</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/brand/framecat-mark.png" alt="" width="164" height="141" loading="lazy" decoding="async">
+      <div>
+        <p class="footer-name">FrameCat Games</p>
+        <p class="footer-note">Independent game developer · Shift Code is in development</p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.youtube.com/@FrameCat_Games" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://github.com/FrameCat" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p class="footer-copy">© <span id="year">2026</span> FrameCat. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" type="button" data-lb-close aria-label="Close screenshot viewer">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <img id="lightboxImage" src="assets/screenshots/shift-code-bonus-1.webp" alt="" width="1920" height="1080">
+    <div class="lightbox-bar">
+      <p id="lightboxCaption">Bonus room — the color course</p>
+      <div class="lightbox-controls">
+        <span class="lightbox-count" id="lightboxCount">01 / 04</span>
+        <button class="lightbox-nav" type="button" data-lb-prev aria-label="Previous screenshot">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </button>
+        <button class="lightbox-nav" type="button" data-lb-next aria-label="Next screenshot">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
