@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://framecat.github.io/Shift-Code/sitemap.xml
+Sitemap: https://framecat.github.io/sitemap.xml
