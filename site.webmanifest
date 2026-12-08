@@ -1,7 +1,7 @@
 {
-  "name": "FrameCat — Independent Game Developer",
+  "name": "FrameCat — I make small games in Unity",
   "short_name": "FrameCat",
-  "description": "Bright, physics-driven games made by one developer. Currently building Shift Code, a pastel arcade runner.",
+  "description": "One person making small games with Unity. Shift, my first one, is out now.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
