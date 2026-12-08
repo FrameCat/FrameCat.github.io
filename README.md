@@ -1,60 +1,69 @@
-# FrameCat — portfolio site
+# FrameCat — portfolio
 
-A single-page, static portfolio for FrameCat. No build step, no dependencies —
-just HTML, CSS and a little vanilla JavaScript.
+This is the repo behind <https://framecat.github.io/>. One page, no build step,
+no frameworks — just HTML, CSS and a bit of vanilla JavaScript. I kept it as
+simple as I could so I can change something without breaking the rest.
 
-## Structure
+## What's in here
 
 ```
-docs/
-├── index.html          # all page content
-├── styles.css          # design system + layout + responsive rules
-├── script.js           # nav, reveal animations, gallery, lightbox, copy-email
+.
+├── index.html            all the text, links and images
+├── styles.css            the design: colors, layout, breakpoints
+├── script.js             menu, scroll animations, gallery, copy email
 ├── assets/
-│   ├── brand/          # logo, avatar, favicons, PWA icons
-│   ├── screenshots/    # Shift Code key art + thumbnails (WebP)
-│   └── og.jpg          # social share image
-├── site.webmanifest    # PWA metadata
+│   ├── brand/            logo, avatar, favicons, PWA icons
+│   ├── screenshots/      Shift screenshots (WebP)
+│   └── og.jpg            image shown when the link is shared
+├── site.webmanifest      PWA info
 ├── robots.txt
 ├── sitemap.xml
-├── .nojekyll           # tells GitHub Pages to skip Jekyll
+├── .nojekyll             tells GitHub Pages to skip Jekyll
 └── README.md
 ```
 
-## Local preview
+## Run it locally
 
-Any static file server works. From the repository root:
+Any static server works. From the repo root:
 
 ```sh
-python -m http.server 8765 --directory docs
+python -m http.server 8765
 ```
 
-Then open <http://localhost:8765/>.
+Then open <http://localhost:8765/>. Opening `index.html` directly mostly works
+too, but the gallery and some animations need a real server to behave.
 
-## Publishing with GitHub Pages
+## How it's published
 
-1. Commit the `docs/` folder to the repository.
-2. On GitHub go to **Settings → Pages**.
-3. Set **Source** to *Deploy from a branch*, branch `main`, folder `/docs`.
-4. Save. The site goes live at `https://<user>.github.io/<repo>/`.
+The repo is called `FrameCat.github.io`, so GitHub Pages serves the root of
+`main` at <https://framecat.github.io/>. There's no build step: whatever I
+commit is what goes live. Same reason the asset paths are relative, so the site
+works from any subpath.
 
-The site is written with relative asset paths, so it works from any subpath.
+If I ever rename the repo or move the site, these absolute URLs have to change:
 
-## Before you go live
-
-The social/SEO URLs currently assume `https://framecat.github.io/Shift-Code/`.
-If the site lives somewhere else, update:
-
-- `index.html` — `og:image`, `og:url`, `twitter:image`, JSON-LD `url` + `logo`
-- `robots.txt` — `Sitemap:` line
+- `index.html` — `og:image`, `og:url`, `twitter:image`, the JSON-LD `url` and `logo`
+- `robots.txt` — the `Sitemap:` line
 - `sitemap.xml` — `<loc>`
+- `site.webmanifest` — icons and `start_url`
 
-## Editing content
+## Editing it
 
-- **Copy and links:** `docs/index.html`. Social URLs and the email address
-  (`framecatgames@gmail.com`) appear in the contact section and footer.
-- **Colors and type:** CSS custom properties at the top of `docs/styles.css`
-  (`--yellow`, `--pink`, `--mint`, `--lilac`, fonts, spacing).
-- **Screenshots:** replace files in `docs/assets/screenshots/` and update the
+- **Text and links:** `index.html`. The email `framecatgames@gmail.com` shows up
+  in the nav, the contact section and the footer.
+- **Colors, fonts, spacing:** the CSS variables at the top of `styles.css`.
+- **Screenshots:** replace the files in `assets/screenshots/` and update the
   `data-full`, `data-caption`, `data-alt` and `<img>` attributes on the matching
-  `data-thumb` buttons in `index.html`.
+  `data-thumb` button.
+- **Social links:** the contact section, same file as everything else.
+
+## About the copy
+
+The text is first person and mostly honest: Shift is my first game, it's small
+and a bit rough, and that's the point. If something on the page stops being
+true — status, platforms, versions, the week it took — I'd rather fix it than
+leave it sounding better than it is.
+
+## License
+
+It's my code and my art, but take whatever is useful. No restrictions.
